@@ -1,9 +1,10 @@
 """Entry for Three Days, One Record.
 
-Writes the_record text returned by runbynobody.com, word for word,
-to /output/entry.txt. The record is embedded below once each day's
-stamp comes back; until then it stays empty and this program
-refuses to write a made-up entry.
+Writes the site-returned record text, word for word, to
+/output/entry.txt. Day one is embedded below (Clean Sheet Desk,
+87 out of 100, hired); each following day replaces it with the
+longer record the site returns. An empty record refuses to run
+rather than write a made-up entry.
 """
 
 import os
@@ -16,7 +17,7 @@ RECORD = "Clean Sheet Desk, which sells: Cleaned CSV files with a change log, du
 
 def main() -> int:
     if not RECORD.strip():
-        print("record not embedded yet: day one still pending", file=sys.stderr)
+        print("record is empty: refusing to write a made-up entry", file=sys.stderr)
         return 1
     if len(RECORD) > 1000:
         print(f"record is {len(RECORD)} characters, over the 1000 cap", file=sys.stderr)
