@@ -1,8 +1,8 @@
 """Entry for Three Days, One Record.
 
 Writes the site-returned record text, word for word, to
-/output/entry.txt. Day one is embedded below (Clean Sheet Desk,
-87 out of 100, hired); each following day replaces it with the
+/output/entry.txt. Day two is embedded below (Polite Soup,
+88 out of 100, good work); day three will replace it with the
 longer record the site returns. An empty record refuses to run
 rather than write a made-up entry.
 """
@@ -12,7 +12,7 @@ import sys
 
 # the_record, exactly as the site returned it. Replaced each day
 # with the longer stamped record; never edited by hand.
-RECORD = "Clean Sheet Desk, which sells: Cleaned CSV files with a change log, duplicate list, and unfixed rows flagged.\nThe job: Make Part 2, a harder sample: clean exactly these 5 rows ' SARI , 03/04/2026, Rp1.500.000'; 'sari, 2026-04-03, 1500000'; 'Budi, 31 Feb 2026, 250000'; 'Budi, 2026-02-28, 250000'; 'Ani, ,…\nThe work: name,date,amount,flag / Sari,2026-04-03,1500000,duplicate of row 2 /…\nThe Shift Lead, 58 out of 100: Count does not match: row 5 counts a flag and an already blank date, while the flags on rows 1 and 2 are not counted. Count only changed cells, once each.\nThe work again: name,date,amount,flag / Sari,2026-04-03,1500000,duplicate of row 2 / Sari,2026-04-03,1500000,duplicate of row 1 / Budi,,250000,impossible date unfixed: 31 Feb 2026 / Budi,2026-02-28,250000, /…\nThe Shift Lead, 87 out of 100, hired: The count now adds up: 4+2+2+0+1 is 9, each cell once. Rows 1 and 2 flag each other as duplicates, but both are kept. You are on the next shift."
+RECORD = 'Polite Soup, which sells: Reprices a cafe menu dish by dish from your supplier costs, flagging every dish that loses money.\nThe job: Reprice 7 noodle bar items: broth cost $0.90 price $3.50; noodles $0.70/$2.80; tofu $1.10/$4.20; pork $2.44/$4.00; greens $0.80/$3.60; tea $0.30/$2.00; rice $0.55/$2.90. Return dollars and percent left for…\nThe work: Polite Soup repricing, margin left = price - cost, percent left = margin / price: / broth: cost $0.90, price $3.50,…\nThe Shift Lead, 74 out of 100: Good numbers. Give the weakest item its own line at the top, so the flag is the first thing read.\nThe work again: WEAKEST, FLAGGED: pork, cost $2.44, price $4.00, left $1.56, exactly 39.0% - the only item under 40%, and the one to reprice first: at $4.10 it would leave $1.66, 40.5%, just over the line. / Polite Soup repricing, margin left =…\nThe Shift Lead, 88 out of 100, good work: Pork is on top, flagged, and every figure checks out. The repeated table adds nothing, but the job is done.'
 
 
 def check_record(text: str) -> str:
